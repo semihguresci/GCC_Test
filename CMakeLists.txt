@@ -5,13 +5,13 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-file(GLOB_RECURSE SOURCE_FILES ${CMAKE_SOURCE_DIR}/src/*.c ${CMAKE_SOURCE_DIR}/src/*.cpp)
+file(GLOB_RECURSE SOURCE_FILES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/*.c ${CMAKE_SOURCE_DIR}/src/*.cpp)
 
 add_executable(${PROJECT_NAME} ${SOURCE_FILES})
 
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/include)
 
-file(GLOB_RECURSE HEADER_FILES ${CMAKE_SOURCE_DIR}/include/*.h ${CMAKE_SOURCE_DIR}/include/*.hpp)
+file(GLOB_RECURSE HEADER_FILES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/include/*.h ${CMAKE_SOURCE_DIR}/include/*.hpp)
 target_sources(${PROJECT_NAME} PRIVATE ${HEADER_FILES})
 source_group("include" FILES ${HEADER_FILES})
 
@@ -44,18 +44,9 @@ function(create_test_executable test_name source_files)
 endfunction()
 
 set(TESTS_DIR "${CMAKE_SOURCE_DIR}/tests")
-file(GLOB TEST_SOURCES CONFIGURE_DEPENDS "${TESTS_DIR}/Test*.cpp")
+file(GLOB TEST_SOURCES CONFIGURE_DEPENDS "${TESTS_DIR}/test_*.cpp")
 
 foreach(test_src IN LISTS TEST_SOURCES)
     get_filename_component(test_name "${test_src}" NAME_WE)
     create_test_executable("${test_name}" "${test_src}")
 endforeach()
-
-
-
-
-
-
-
-
-

@@ -27,4 +27,13 @@ The local [formatting](.clang-format) and [analysis](.clang-tidy) files define t
 
 The public API uses the new names directly. For example, call
 `trace_times::trace_times_sorted(cpu, gpu)` or `rolling_p95::rolling_p95_nth_element(frames, w)`.
-Header filenames remain unchanged.
+
+### C++ filenames
+
+Use `snake_case` for headers and sources. Pair `include/counter_total.hpp` with
+`tests/test_counter_total.cpp`. Include the header as `#include "counter_total.hpp"`
+and use `COUNTER_TOTAL_HPP` for its guard.
+
+CMake discovers `tests/test_*.cpp` and names each executable after its source file
+without the extension. For example, select the `test_counter_total` target in VS Code
+to run or debug that exercise.
