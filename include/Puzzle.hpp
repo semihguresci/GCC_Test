@@ -1,94 +1,109 @@
 #ifndef PUZZLE_HPP
 #define PUZZLE_HPP
 
-#include <functional>
+#include <cstddef>
+#include <numeric>
 #include <stdexcept>
+#include <string>
+#include <utility>
 #include <vector>
 
-namespace puzzle {
-int Factorial(int n) {
-  if (n < 0) {
-    throw std::invalid_argument(
-        "Factorial is not defined for negative numbers.");
+namespace puzzle
+{
+inline int factorial(int n)
+{
+  if (n < 0)
+  {
+    throw std::invalid_argument("Factorial is not defined for negative numbers.");
   }
-  if (n == 0) return 1;
+  if (n == 0)
+  {
+    return 1;
+  }
   int result = 1;
-  for (int i = 2; i <= n; ++i) {
+  for (int i = 2; i <= n; ++i)
+  {
     result *= i;
   }
   return result;
 }
 
-std::vector<std::vector<int>> Combinations(int n, int k) {
-  if (n < 0 || k < 0 || k > n) {
+inline std::vector<std::vector<int>> combinations(int n, int k)
+{
+  if (n < 0 || k < 0 || k > n)
+  {
     throw std::invalid_argument("Invalid arguments.");
   }
-  std::vector<std::vector<int>> result_;
-  std::vector<int> combination_;
-  std::function<void(int, int, int, std::vector<int>&,
-                     std::vector<std::vector<int>>&)>
-      CombinationsHelper;
-  CombinationsHelper = [&](int n, int k, int start,
-                           std::vector<int>& combination,
-                           std::vector<std::vector<int>>& result) -> void {
-    if (combination.size() == k) {
+  std::vector<std::vector<int>> result;
+  std::vector<int> combination;
+  const auto visit = [&](const auto& self, int start) -> void {
+    if (combination.size() == static_cast<std::size_t>(k))
+    {
       result.push_back(combination);
       return;
     }
-
-    for (int i = start; i <= n; i++) {
+    for (int i = start; i <= n; ++i)
+    {
       combination.push_back(i);
-      CombinationsHelper(n, k, i + 1, combination, result);
+      self(self, i + 1);
       combination.pop_back();
     }
   };
-  CombinationsHelper(n, k, 1, combination_, result_);
-  return result_;
+  visit(visit, 1);
+  return result;
 }
 
-std::vector<std::string> PermutationsRecursive(std::string key, int left,
-                                               int right) {
+inline std::vector<std::string> permutations_recursive(std::string key, std::ptrdiff_t left, std::ptrdiff_t right)
+{
   std::vector<std::string> result;
-  if (left == right) {
+  if (left == right)
+  {
     result.push_back(key);
     return result;
   }
 
-  for (int i = left; i <= right; ++i) {
+  for (auto i = left; i <= right; ++i)
+  {
     std::swap(key[left], key[i]);
-    std::vector<std::string> subPermutations =
-        PermutationsRecursive(key, left + 1, right);
-    result.insert(result.end(), subPermutations.begin(), subPermutations.end());
+    std::vector<std::string> sub_permutations = permutations_recursive(key, left + 1, right);
+    result.insert(result.end(), sub_permutations.begin(), sub_permutations.end());
     std::swap(key[left], key[i]);
   }
 
   return result;
 }
 
-std::vector<std::string> PermuationsIterative(std::string key, int left,
-                                              int right) {
+inline std::vector<std::string> permutations_iterative(std::string key, std::ptrdiff_t left, std::ptrdiff_t right)
+{
   std::vector<std::string> result;
-  if (left > right) {
+  if (left > right)
+  {
     return result;
   }
 
-  if (key.empty()) {
-    result.push_back("");
+  if (key.empty())
+  {
+    result.emplace_back("");
     return result;
   }
 
-  int n = right - left + 1;
+  const auto n = right - left + 1;
 
-  std::vector<int> indexes(n, 0);
+  std::vector<std::ptrdiff_t> indexes(n, 0);
 
   result.push_back(key);
 
-  int i = 0;
-  while (i < n) {
-    if (indexes[i] < i) {
-      if (i % 2 == 0) {
+  std::ptrdiff_t i = 0;
+  while (i < n)
+  {
+    if (indexes[i] < i)
+    {
+      if (i % 2 == 0)
+      {
         std::swap(key[left], key[left + i]);
-      } else {
+      }
+      else
+      {
         std::swap(key[left + indexes[i]], key[left + i]);
       }
 
@@ -96,8 +111,9 @@ std::vector<std::string> PermuationsIterative(std::string key, int left,
 
       indexes[i]++;
       i = 0;
-
-    } else {
+    }
+    else
+    {
       indexes[i] = 0;
       i++;
     }
@@ -106,55 +122,77 @@ std::vector<std::string> PermuationsIterative(std::string key, int left,
   return result;
 }
 
-auto PowerModulo(long long base, long long exponent, long long m) -> long long {
-  if (m == 0) {
+inline auto power_modulo(long long base, const long long exponent, long long m) -> long long
+{
+  if (m == 0)
+  {
     throw std::invalid_argument("Modulus (m) cannot be zero.");
   }
+  if (exponent <= 0)
+  {
+    return 1;
+  }
+  auto remaining   = static_cast<unsigned long long>(exponent);
   long long result = 1;
-  base = base % m;
-  while (exponent > 0) {
-    if (exponent % 2 == 1) {
+  base %= m;
+  while (remaining > 0)
+  {
+    if (remaining % 2 == 1)
+    {
       result = (result * base) % m;
     }
-    exponent = exponent >> 1;
-    base = (base * base) % m;
+    remaining /= 2;
+    if (remaining > 0)
+    {
+      base = (base * base) % m;
+    }
   }
   return result;
 }
 
-auto IntegerSqrt(long long n) -> long long {
-  if (n < 0) {
-    throw std::invalid_argument(
-        "Cannot compute square root of negative number.");
+inline auto integer_sqrt(long long n) -> long long
+{
+  if (n < 0)
+  {
+    throw std::invalid_argument("Cannot compute square root of negative number.");
   }
-  if (n < 2) {
+  if (n < 2)
+  {
     return n;
   }
 
-  int x = n;
+  long long x = n;
 
-  while (x > n / x) {
-    x = (x + n / x) / 2;
+  while (x > n / x)
+  {
+    x = std::midpoint(n / x, x);
   }
   return x;
 }
 
-auto IsPrime(long long n) -> bool {
-  if (n <= 1) {
+inline auto is_prime(long long n) -> bool
+{
+  if (n <= 1)
+  {
     return false;
   }
-  if (n == 2) {
+  if (n == 2)
+  {
     return true;
   }
-  if (n % 2 == 0) {
+  if (n % 2 == 0)
+  {
     return false;
   }
 
   std::vector<bool> prime(n + 1, true);
 
-  for (long long i = 2; i * i <= n; ++i) {
-    if (prime[i]) {
-      for (long long j = i * i; j <= n; j += i) {
+  for (long long i = 2; i * i <= n; ++i)
+  {
+    if (prime[i])
+    {
+      for (long long j = i * i; j <= n; j += i)
+      {
         prime[j] = false;
       }
     }
@@ -162,17 +200,19 @@ auto IsPrime(long long n) -> bool {
   return prime[n];
 }
 
-auto PascalTriangleRow(int n) -> std::vector<int> {
-  if (n < 0) {
+inline auto pascal_triangle_row(int n) -> std::vector<int>
+{
+  if (n < 0)
+  {
     throw std::invalid_argument("Invalid argument.");
   }
   std::vector<int> result(n + 1, 0);
   result[0] = 1;
-  for (int i = 1; i <= n; ++i) {
-    result[i] = result[i - 1] * (n - i + 1) / i;  // Combinatorial Formula nCk
+  for (int i = 1; i <= n; ++i)
+  {
+    result[i] = result[i - 1] * (n - i + 1) / i; // Combinatorial Formula nCk
   }
   return result;
 }
-
-}  // namespace puzzle
-#endif  // !PUZZLE_HPP
+} // namespace puzzle
+#endif // !PUZZLE_HPP

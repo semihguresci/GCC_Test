@@ -12,18 +12,24 @@ the longest increasing subsequence has length 6: it is 0, 2, 6, 9, 11, 15.
 #include <span>
 #include <vector>
 
-class LongestIncreasingSubsequence {
- public:
+class LongestIncreasingSubsequence
+{
+public:
   template <typename T>
-  static std::size_t Length(std::span<const T> nums) {
+  static std::size_t length(std::span<const T> nums)
+  {
     std::vector<T> tails;
     tails.reserve(nums.size());
 
-    for (const T& x : nums) {
+    for (const T& x : nums)
+    {
       auto it = std::lower_bound(tails.begin(), tails.end(), x);
-      if (it == tails.end()) {
+      if (it == tails.end())
+      {
         tails.push_back(x);
-      } else {
+      }
+      else
+      {
         *it = x;
       }
     }
@@ -31,9 +37,13 @@ class LongestIncreasingSubsequence {
   }
 
   template <typename T>
-  static std::vector<T> Sequence(std::span<const T> nums) {
+  static std::vector<T> sequence(std::span<const T> nums)
+  {
     const std::size_t n = nums.size();
-    if (n == 0) return {};
+    if (n == 0)
+    {
+      return {};
+    }
 
     std::vector<T> tails_vals;
     std::vector<std::size_t> tails_indices;
@@ -42,21 +52,26 @@ class LongestIncreasingSubsequence {
     tails_vals.reserve(n);
     tails_indices.reserve(n);
 
-    for (std::size_t i = 0; i < n; ++i) {
+    for (std::size_t i = 0; i < n; ++i)
+    {
       const T& x = nums[i];
 
-      auto it = std::lower_bound(tails_vals.begin(), tails_vals.end(), x);
+      auto it         = std::lower_bound(tails_vals.begin(), tails_vals.end(), x);
       std::size_t pos = static_cast<std::size_t>(it - tails_vals.begin());
 
-      if (pos > 0) {
+      if (pos > 0)
+      {
         prev_indices[i] = tails_indices[pos - 1];
       }
 
-      if (it == tails_vals.end()) {
+      if (it == tails_vals.end())
+      {
         tails_vals.push_back(x);
         tails_indices.push_back(i);
-      } else {
-        *it = x;
+      }
+      else
+      {
+        *it                = x;
         tails_indices[pos] = i;
       }
     }
@@ -65,7 +80,8 @@ class LongestIncreasingSubsequence {
     result.reserve(tails_indices.size());
 
     std::size_t idx = tails_indices.back();
-    while (idx != n) {
+    while (idx != n)
+    {
       result.push_back(nums[idx]);
       idx = prev_indices[idx];
     }
@@ -74,12 +90,17 @@ class LongestIncreasingSubsequence {
   }
 };
 
-class LongestNonDecreasingSubsequence {
- public:
+class LongestNonDecreasingSubsequence
+{
+public:
   template <typename T>
-  static std::vector<T> Sequence(std::span<const T> nums) {
+  static std::vector<T> sequence(std::span<const T> nums)
+  {
     const std::size_t n = nums.size();
-    if (0 == n) return {};
+    if (0 == n)
+    {
+      return {};
+    }
 
     std::vector<T> tails;
     std::vector<std::size_t> tails_indices;
@@ -88,21 +109,26 @@ class LongestNonDecreasingSubsequence {
     tails.reserve(n);
     tails_indices.reserve(n);
 
-    for (std::size_t i = 0; i < n; ++i) {
+    for (std::size_t i = 0; i < n; ++i)
+    {
       const T& x = nums[i];
 
-      auto it = std::upper_bound(tails.begin(), tails.end(), x);
+      auto it               = std::upper_bound(tails.begin(), tails.end(), x);
       const std::size_t idx = std::distance(tails.begin(), it);
 
-      if (idx > 0) {
+      if (idx > 0)
+      {
         prev_indices[i] = tails_indices[idx - 1];
       }
 
-      if (it == tails.end()) {
+      if (it == tails.end())
+      {
         tails.push_back(x);
         tails_indices.push_back(i);
-      } else {
-        *it = x;
+      }
+      else
+      {
+        *it                = x;
         tails_indices[idx] = i;
       }
     }
@@ -110,7 +136,8 @@ class LongestNonDecreasingSubsequence {
     std::vector<T> result;
     result.reserve(tails_indices.size());
     std::size_t idx = tails_indices.back();
-    while (idx != n) {
+    while (idx != n)
+    {
       result.push_back(nums[idx]);
       idx = prev_indices[idx];
     }
@@ -118,4 +145,4 @@ class LongestNonDecreasingSubsequence {
     return result;
   }
 };
-#endif  // !LONGEST_INCREASING_SUBSEQUENCE_LENGTH_CALCULATION_HPP
+#endif // !LONGEST_INCREASING_SUBSEQUENCE_LENGTH_CALCULATION_HPP

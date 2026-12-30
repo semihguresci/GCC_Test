@@ -1,130 +1,139 @@
 #include "GTestCommon.hpp"
 #include "RowColWordSearch.hpp"
 
-
-TEST(RowColWordSearch, Example_FOAM_InFirstColumn) {
+TEST(RowColWordSearch, ExampleFOAMInFirstColumn)
+{
   const std::vector<std::vector<char>> board = {
-      {'F', 'A', 'C', 'I'},
-      {'O', 'B', 'Q', 'P'},
-      {'A', 'N', 'O', 'B'},
-      {'M', 'A', 'S', 'S'},
+    {'F', 'A', 'C', 'I'},
+    {'O', 'B', 'Q', 'P'},
+    {'A', 'N', 'O', 'B'},
+    {'M', 'A', 'S', 'S'},
   };
 
-  EXPECT_TRUE(RowColWordSearch::Exists(board, "FOAM"));
+  EXPECT_TRUE(RowColWordSearch::exists(board, "FOAM"));
 }
 
-TEST(RowColWordSearch, Example_MASS_InLastRow) {
+TEST(RowColWordSearch, ExampleMASSInLastRow)
+{
   const std::vector<std::vector<char>> board = {
-      {'F', 'A', 'C', 'I'},
-      {'O', 'B', 'Q', 'P'},
-      {'A', 'N', 'O', 'B'},
-      {'M', 'A', 'S', 'S'},
+    {'F', 'A', 'C', 'I'},
+    {'O', 'B', 'Q', 'P'},
+    {'A', 'N', 'O', 'B'},
+    {'M', 'A', 'S', 'S'},
   };
 
-  EXPECT_TRUE(RowColWordSearch::Exists(board, "MASS"));
+  EXPECT_TRUE(RowColWordSearch::exists(board, "MASS"));
 }
 
-TEST(RowColWordSearch, Finds_RowSubstring_NotStartingAtZero) {
+TEST(RowColWordSearch, FindsRowSubstringNotStartingAtZero)
+{
   const std::vector<std::vector<char>> board = {
-      {'F', 'A', 'C', 'I'},
-      {'O', 'B', 'Q', 'P'},
-      {'A', 'N', 'O', 'B'},
-      {'M', 'A', 'S', 'S'},
+    {'F', 'A', 'C', 'I'},
+    {'O', 'B', 'Q', 'P'},
+    {'A', 'N', 'O', 'B'},
+    {'M', 'A', 'S', 'S'},
   };
 
-  EXPECT_TRUE(RowColWordSearch::Exists(board, "ACI"));
+  EXPECT_TRUE(RowColWordSearch::exists(board, "ACI"));
 }
 
-TEST(RowColWordSearch, Finds_ColumnSubstring_NotStartingAtZero) {
+TEST(RowColWordSearch, FindsColumnSubstringNotStartingAtZero)
+{
   const std::vector<std::vector<char>> board = {
-      {'F', 'A', 'C', 'I'},
-      {'O', 'B', 'Q', 'P'},
-      {'A', 'N', 'O', 'B'},
-      {'M', 'A', 'S', 'S'},
+    {'F', 'A', 'C', 'I'},
+    {'O', 'B', 'Q', 'P'},
+    {'A', 'N', 'O', 'B'},
+    {'M', 'A', 'S', 'S'},
   };
 
-  EXPECT_TRUE(RowColWordSearch::Exists(board, "BN"));
+  EXPECT_TRUE(RowColWordSearch::exists(board, "BN"));
 }
 
-TEST(RowColWordSearch, Rejects_Diagonal) {
+TEST(RowColWordSearch, RejectsDiagonal)
+{
   const std::vector<std::vector<char>> board = {
-      {'F', 'A', 'C', 'I'},
-      {'O', 'B', 'Q', 'P'},
-      {'A', 'N', 'O', 'B'},
-      {'M', 'A', 'S', 'S'},
+    {'F', 'A', 'C', 'I'},
+    {'O', 'B', 'Q', 'P'},
+    {'A', 'N', 'O', 'B'},
+    {'M', 'A', 'S', 'S'},
   };
 
-  EXPECT_FALSE(RowColWordSearch::Exists(board, "FBO"));
+  EXPECT_FALSE(RowColWordSearch::exists(board, "FBO"));
 }
 
-TEST(RowColWordSearch, Rejects_TurningPath) {
+TEST(RowColWordSearch, RejectsTurningPath)
+{
   const std::vector<std::vector<char>> board = {
-      {'F', 'A', 'C', 'I'},
-      {'O', 'B', 'Q', 'P'},
-      {'A', 'N', 'O', 'B'},
-      {'M', 'A', 'S', 'S'},
+    {'F', 'A', 'C', 'I'},
+    {'O', 'B', 'Q', 'P'},
+    {'A', 'N', 'O', 'B'},
+    {'M', 'A', 'S', 'S'},
   };
 
-  EXPECT_FALSE(RowColWordSearch::Exists(board, "FOB"));
+  EXPECT_FALSE(RowColWordSearch::exists(board, "FOB"));
 }
 
-TEST(RowColWordSearch, Rejects_ReverseDirection) {
+TEST(RowColWordSearch, RejectsReverseDirection)
+{
   const std::vector<std::vector<char>> board = {
-      {'F', 'A', 'C', 'I'},
-      {'O', 'B', 'Q', 'P'},
-      {'A', 'N', 'O', 'B'},
-      {'M', 'A', 'S', 'S'},
+    {'F', 'A', 'C', 'I'},
+    {'O', 'B', 'Q', 'P'},
+    {'A', 'N', 'O', 'B'},
+    {'M', 'A', 'S', 'S'},
   };
 
-  EXPECT_FALSE(RowColWordSearch::Exists(board, "SSAM"));
+  EXPECT_FALSE(RowColWordSearch::exists(board, "SSAM"));
 
-  EXPECT_FALSE(RowColWordSearch::Exists(board, "MAOF"));
+  EXPECT_FALSE(RowColWordSearch::exists(board, "MAOF"));
 }
 
-TEST(RowColWordSearch, Rejects_NotPresent) {
+TEST(RowColWordSearch, RejectsNotPresent)
+{
   const std::vector<std::vector<char>> board = {
-      {'F', 'A', 'C', 'I'},
-      {'O', 'B', 'Q', 'P'},
-      {'A', 'N', 'O', 'B'},
-      {'M', 'A', 'S', 'S'},
+    {'F', 'A', 'C', 'I'},
+    {'O', 'B', 'Q', 'P'},
+    {'A', 'N', 'O', 'B'},
+    {'M', 'A', 'S', 'S'},
   };
 
-  EXPECT_FALSE(RowColWordSearch::Exists(
-      board, "FACE"));  
-  EXPECT_FALSE(RowColWordSearch::Exists(board, "NOPE"));
+  EXPECT_FALSE(RowColWordSearch::exists(board, "FACE"));
+  EXPECT_FALSE(RowColWordSearch::exists(board, "NOPE"));
 }
 
-TEST(RowColWordSearch, WordLongerThanAnyRowOrCol) {
+TEST(RowColWordSearch, WordLongerThanAnyRowOrCol)
+{
   const std::vector<std::vector<char>> board = {
-      {'A', 'B'},
-      {'C', 'D'},
+    {'A', 'B'},
+    {'C', 'D'},
   };
 
-  EXPECT_FALSE(RowColWordSearch::Exists(board, "ABCDE"));
+  EXPECT_FALSE(RowColWordSearch::exists(board, "ABCDE"));
 }
 
-TEST(RowColWordSearch, EmptyWord_ReturnsTrue) {
+TEST(RowColWordSearch, EmptyWordReturnsTrue)
+{
   const std::vector<std::vector<char>> board = {
-      {'A', 'B'},
-      {'C', 'D'},
+    {'A', 'B'},
+    {'C', 'D'},
   };
 
-  EXPECT_TRUE(RowColWordSearch::Exists(board, ""));
+  EXPECT_TRUE(RowColWordSearch::exists(board, ""));
 }
 
-TEST(RowColWordSearch, EmptyBoard_ReturnsFalseUnlessEmptyWord) {
+TEST(RowColWordSearch, EmptyBoardReturnsFalseUnlessEmptyWord)
+{
   const std::vector<std::vector<char>> empty_board;
-  EXPECT_FALSE(RowColWordSearch::Exists(empty_board, "A"));
-  EXPECT_TRUE(RowColWordSearch::Exists(empty_board,
-                                       ""));  
+  EXPECT_FALSE(RowColWordSearch::exists(empty_board, "A"));
+  EXPECT_TRUE(RowColWordSearch::exists(empty_board, ""));
 }
 
-TEST(RowColWordSearch, NonRectangularBoard_ReturnsFalse) {
+TEST(RowColWordSearch, NonRectangularBoardReturnsFalse)
+{
   const std::vector<std::vector<char>> jagged = {
-      {'A', 'B', 'C'},
-      {'D', 'E'},
-      {'F', 'G', 'H'},
+    {'A', 'B', 'C'},
+    {'D', 'E'},
+    {'F', 'G', 'H'},
   };
 
-  EXPECT_FALSE(RowColWordSearch::Exists(jagged, "AB"));
+  EXPECT_FALSE(RowColWordSearch::exists(jagged, "AB"));
 }

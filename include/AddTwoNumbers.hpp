@@ -8,45 +8,75 @@
 * Add the two numbers and return the sum as a linked list.
 */
 
+#include <initializer_list>
+#include <utility>
 #include <vector>
-namespace AddTwoNumbersLL {
-
+namespace add_two_numbers_ll
+{
 template <typename T>
-struct ListNode {
+struct ListNode
+{
   T val;
   ListNode* next;
-  ListNode(T x) : val(x), next(nullptr) {}
-  ~ListNode() { delete next; }
+  explicit ListNode(T x)
+      : val(x)
+      , next(nullptr)
+  {}
+  ListNode(const ListNode&)            = delete;
+  ListNode& operator=(const ListNode&) = delete;
+  ListNode(ListNode&&)                 = delete;
+  ListNode& operator=(ListNode&&)      = delete;
+
+  ~ListNode()
+  {
+    // Detach each successor before deleting it to bound the call stack.
+    while (next)
+    {
+      auto* node = next;
+      next       = std::exchange(node->next, nullptr);
+      delete node;
+    }
+  }
 };
 template <typename T>
-inline auto AddTwoNumbers(ListNode<T>* l1, ListNode<T>* l2) -> ListNode<T>* {
-  if (!l1 && !l2) return nullptr;
+inline auto add_two_numbers(ListNode<T>* l1, ListNode<T>* l2) -> ListNode<T>*
+{
+  if (!l1 && !l2)
+  {
+    return nullptr;
+  }
 
-  auto dummy = new ListNode<T>(0);
-  auto current = dummy;
-  T carry = T(0);
+  // The stack sentinel owns the partial result until it is handed to the caller.
+  ListNode<T> dummy{T(0)};
+  auto* current = &dummy;
+  T carry       = T(0);
 
-  while (l1 || l2 || carry) {
+  while (l1 || l2 || carry)
+  {
     T sum = carry;
-    if (l1) {
+    if (l1)
+    {
       sum += l1->val;
       l1 = l1->next;
     }
-    if (l2) {
+    if (l2)
+    {
       sum += l2->val;
       l2 = l2->next;
     }
-    carry = sum / 10;
+    carry         = sum / 10;
     current->next = new ListNode<T>(sum % 10);
-    current = current->next;
+    current       = current->next;
   }
-  return dummy->next;
+  return std::exchange(dummy.next, nullptr);
 }
 
 template <typename T>
-std::vector<T> ListToVector(ListNode<T>* head) {
+std::vector<T> list_to_vector(ListNode<T>* head)
+{
   std::vector<T> result;
-  while (head) {
+  while (head)
+  {
     result.push_back(head->val);
     head = head->next;
   }
@@ -54,23 +84,22 @@ std::vector<T> ListToVector(ListNode<T>* head) {
 }
 
 template <typename T>
-ListNode<T>* MakeList(std::initializer_list<T> vals) {
-  ListNode<T>* dummy = new ListNode<T>(T(0));
-  auto current = dummy;
-  for (auto v : vals) {
+ListNode<T>* make_list(std::initializer_list<T> vals)
+{
+  ListNode<T> dummy{T(0)};
+  auto* current = &dummy;
+  for (auto v : vals)
+  {
     current->next = new ListNode<T>(v);
-    current = current->next;
+    current       = current->next;
   }
-  auto head = dummy->next;
-  dummy->next = nullptr; 
-  delete dummy;
-  return head;
+  return std::exchange(dummy.next, nullptr);
 }
 
 template <typename T>
-void DeleteList(ListNode<T>* head) {
+void delete_list(ListNode<T>* head)
+{
   delete head;
 }
-
-}  // namespace AddTwoNumbersLL
-#endif  //! ADD_TWO_NUMBERS_LL_HPP
+} // namespace add_two_numbers_ll
+#endif //! ADD_TWO_NUMBERS_LL_HPP

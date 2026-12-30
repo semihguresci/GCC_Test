@@ -7,93 +7,135 @@ consists of a node in s and all of this node's descendants. The tree s could
 also be considered as a subtree of itself.
 */
 
+#include <cstddef>
+#include <sstream>
 #include <string>
 #include <vector>
-#include <sstream>
 
-namespace TreeComparison {
+namespace tree_comparison
+{
 template <typename T>
-struct TreeNode {
-  int val;
-  TreeNode* left;
-  TreeNode* right;
-  TreeNode(const T& v) : val(v), left(nullptr), right(nullptr) {}
-  TreeNode(const T& v, TreeNode* l, TreeNode* r) : val(v), left(l), right(r) {}
+struct TreeNode
+{
+  T val;
+  TreeNode* left  = nullptr;
+  TreeNode* right = nullptr;
 };
 
 template <typename T>
-class TreeSolution {
- private:
-  bool isSame(TreeNode<T>* a, TreeNode<T>* b) {
-    if (!a && !b) return true;
-    if (!a || !b) return false;
-    if (a->val != b->val) return false;
-    return isSame(a->left, b->left) && isSame(a->right, b->right);
+class TreeSolution
+{
+private:
+  bool is_same(TreeNode<T>* a, TreeNode<T>* b)
+  {
+    if (!a && !b)
+    {
+      return true;
+    }
+    if (!a || !b)
+    {
+      return false;
+    }
+    if (a->val != b->val)
+    {
+      return false;
+    }
+    return is_same(a->left, b->left) && is_same(a->right, b->right);
   }
 
- public:
-  bool isSubtree(TreeNode<T>* s, TreeNode<T>* t) {
-    if (!s) return false;
-    if (isSame(s, t)) return true;
-    return isSubtree(s->left, t) || isSubtree(s->right, t);
+public:
+  bool is_subtree(TreeNode<T>* s, TreeNode<T>* t)
+  {
+    if (!s)
+    {
+      return false;
+    }
+    if (is_same(s, t))
+    {
+      return true;
+    }
+    return is_subtree(s->left, t) || is_subtree(s->right, t);
   }
 };
 
 template <typename T>
-class SubtreeKMP {
- private:
-  static std::string toToken(const T& value) {
+class SubtreeKMP
+{
+private:
+  static std::string to_token(const T& value)
+  {
     std::ostringstream oss;
     oss << value;
-    return "^" + oss.str();  // Prefix to avoid ambiguity
+    return "^" + oss.str(); // Prefix to avoid ambiguity
   }
 
-  static void serialize(TreeNode<T>* node, std::vector<std::string>& out) {
-    if (!node) {
-      out.push_back("#");  // null marker (structure-preserving)
+  static void serialize(TreeNode<T>* node, std::vector<std::string>& out)
+  {
+    if (!node)
+    {
+      out.emplace_back("#"); // null marker (structure-preserving)
       return;
     }
-    out.push_back(toToken(node->val));
+    out.push_back(to_token(node->val));
     serialize(node->left, out);
     serialize(node->right, out);
   }
 
-  static std::vector<int> buildPi(const std::vector<std::string>& pat) {
-    std::vector<int> pi(pat.size(), 0);
-    int j = 0;
-    for (int i = 1; i < (int)pat.size(); ++i) {
-      while (j > 0 && pat[i] != pat[j]) j = pi[j - 1];
-      if (pat[i] == pat[j]) pi[i] = ++j;
+  static std::vector<std::size_t> build_pi(const std::vector<std::string>& pat)
+  {
+    std::vector<std::size_t> pi(pat.size(), 0);
+    std::size_t j = 0;
+    for (std::size_t i = 1; i < pat.size(); ++i)
+    {
+      while (j > 0 && pat[i] != pat[j])
+      {
+        j = pi[j - 1];
+      }
+      if (pat[i] == pat[j])
+      {
+        pi[i] = ++j;
+      }
     }
     return pi;
   }
 
-  static bool kmpSearch(const std::vector<std::string>& text,
-                        const std::vector<std::string>& pat) {
-    if (pat.empty()) return true;
-    auto pi = buildPi(pat);
-    int j = 0;
-    for (int i = 0; i < (int)text.size(); ++i) {
-      while (j > 0 && text[i] != pat[j]) j = pi[j - 1];
-      if (text[i] == pat[j]) {
+public:
+  static bool is_subtree(TreeNode<T>* s, TreeNode<T>* t)
+  {
+    if (!s || !t)
+    {
+      return false;
+    }
+    std::vector<std::string> text;
+    std::vector<std::string> pat;
+    serialize(s, text);
+    serialize(t, pat);
+    if (pat.size() > text.size())
+    {
+      return false;
+    }
+
+    // KMP scans the serialized tree once, including null markers for shape.
+    auto pi       = build_pi(pat);
+    std::size_t j = 0;
+    for (const auto& token : text)
+    {
+      while (j > 0 && token != pat[j])
+      {
+        j = pi[j - 1];
+      }
+      if (token == pat[j])
+      {
         ++j;
-        if (j == (int)pat.size()) return true;
+        if (j == pat.size())
+        {
+          return true;
+        }
       }
     }
     return false;
   }
-
- public:
-  static bool isSubtree(TreeNode<T>* s, TreeNode<T>* t) {
-    if (!s || !t) return false;
-    std::vector<std::string> sSer, tSer;
-    serialize(s, sSer);
-    serialize(t, tSer);
-    return kmpSearch(sSer, tSer);
-  }
 };
+} // namespace tree_comparison
 
-}  // namespace TreeComparison
-
-#endif  // TREECOMPARISON_HPP
-
+#endif // TREECOMPARISON_HPP

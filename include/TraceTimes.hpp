@@ -1,3 +1,21 @@
+/*
+Sweep line algorithm, sorting, intervals, STL containers, performance profiling.
+A performance profiler records CPU and GPU execution intervals in microseconds.
+
+The intervals are unsorted and may overlap or contain duplicates. Each interval [start, end) includes its starting timestamp and excludes its ending timestamp.
+
+Calculate the total duration during which:
+1. Only the CPU is active.
+2. Only the GPU is active.
+3. Both CPU and GPU are active simultaneously.
+Ignore periods when both devices are idle.
+Constraints
+- 0 ≤ cpu.size() + gpu.size() ≤ 200,000
+- 0 ≤ start < end ≤ 10¹⁵
+- Overlapping intervals on the same device must be counted only once.
+- CPU and GPU timestamps use the same clock.
+*/
+
 #ifndef TRACETIMES_HPP
 #define TRACETIMES_HPP
 
@@ -9,19 +27,23 @@
 #include <utility>
 #include <vector>
 
-namespace TraceTimes {
-
+namespace trace_times
+{
 using Intervals = std::vector<std::array<long long, 2>>;
 
-namespace detail {
-struct Delta {
+namespace detail
+{
+struct Delta
+{
   long long cpu = 0;
   long long gpu = 0;
 };
 
-inline void add_duration(long long& total, unsigned long long duration) {
+inline void add_duration(long long& total, unsigned long long duration)
+{
   const auto remaining = std::numeric_limits<long long>::max() - total;
-  if (duration > static_cast<unsigned long long>(remaining)) {
+  if (std::cmp_greater(duration, remaining))
+  {
     throw std::overflow_error("Trace duration exceeds long long");
   }
   total += static_cast<long long>(duration);
@@ -29,23 +51,32 @@ inline void add_duration(long long& total, unsigned long long duration) {
 
 // Both event containers yield (timestamp, change) in chronological order.
 template <typename Events>
-std::vector<long long> sweep(const Events& events) {
+std::vector<long long> sweep(const Events& events)
+{
   Delta active;
   long long previous = 0;
-  long long cpu_only = 0, gpu_only = 0, both = 0;
+  long long cpu_only = 0;
+  long long gpu_only = 0;
+  long long both     = 0;
 
-  for (const auto& [time, change] : events) {
+  for (const auto& [time, change] : events)
+  {
     // The old counts describe [previous, time). Ties have zero duration,
     // so the order of changes at the same timestamp is immaterial.
-    if (time != previous && (active.cpu > 0 || active.gpu > 0)) {
+    if (time != previous && (active.cpu > 0 || active.gpu > 0))
+    {
       // Unsigned subtraction represents even the full signed timestamp span.
-      const auto duration = static_cast<unsigned long long>(time) -
-                            static_cast<unsigned long long>(previous);
-      if (active.cpu > 0 && active.gpu > 0) {
+      const auto duration = static_cast<unsigned long long>(time) - static_cast<unsigned long long>(previous);
+      if (active.cpu > 0 && active.gpu > 0)
+      {
         add_duration(both, duration);
-      } else if (active.cpu > 0) {
+      }
+      else if (active.cpu > 0)
+      {
         add_duration(cpu_only, duration);
-      } else {
+      }
+      else
+      {
         add_duration(gpu_only, duration);
       }
     }
@@ -57,12 +88,14 @@ std::vector<long long> sweep(const Events& events) {
   return {cpu_only, gpu_only, both};
 }
 
-inline void validate(long long start, long long end) {
-  if (end < start) {
+inline void validate(long long start, long long end)
+{
+  if (end < start)
+  {
     throw std::invalid_argument("Trace interval ends before it starts");
   }
 }
-}  // namespace detail
+} // namespace detail
 
 // Both versions accept unsorted half-open intervals [start, end) and return
 // {CPU only, GPU only, both}. Overlaps on the same device count only once.
@@ -70,15 +103,17 @@ inline void validate(long long start, long long end) {
 // if any of the three totals cannot be represented as a long long.
 
 // Aggregate changes at each distinct timestamp before sweeping.
-inline std::vector<long long> trace_times(const Intervals& cpu,
-                                          const Intervals& gpu) {
+inline std::vector<long long> trace_times(const Intervals& cpu, const Intervals& gpu)
+{
   std::map<long long, detail::Delta> events;
-  for (const auto& [start, end] : cpu) {
+  for (const auto& [start, end] : cpu)
+  {
     detail::validate(start, end);
     ++events[start].cpu;
     --events[end].cpu;
   }
-  for (const auto& [start, end] : gpu) {
+  for (const auto& [start, end] : gpu)
+  {
     detail::validate(start, end);
     ++events[start].gpu;
     --events[end].gpu;
@@ -87,20 +122,28 @@ inline std::vector<long long> trace_times(const Intervals& cpu,
 }
 
 // Store endpoints contiguously, then sort once instead of allocating tree nodes.
-inline std::vector<long long> trace_times_sorted(const Intervals& cpu,
-                                                 const Intervals& gpu) {
+inline std::vector<long long> trace_times_sorted(const Intervals& cpu, const Intervals& gpu)
+{
   using Event = std::pair<long long, detail::Delta>;
   std::vector<Event> events;
   events.reserve(2 * (cpu.size() + gpu.size()));
-  for (const auto& [start, end] : cpu) {
+  for (const auto& [start, end] : cpu)
+  {
     detail::validate(start, end);
-    if (start == end) continue;
+    if (start == end)
+    {
+      continue;
+    }
     events.push_back({start, {1, 0}});
     events.push_back({end, {-1, 0}});
   }
-  for (const auto& [start, end] : gpu) {
+  for (const auto& [start, end] : gpu)
+  {
     detail::validate(start, end);
-    if (start == end) continue;
+    if (start == end)
+    {
+      continue;
+    }
     events.push_back({start, {0, 1}});
     events.push_back({end, {0, -1}});
   }
@@ -109,6 +152,5 @@ inline std::vector<long long> trace_times_sorted(const Intervals& cpu,
   });
   return detail::sweep(events);
 }
-
-}  // namespace TraceTimes
-#endif  // TRACETIMES_HPP
+} // namespace trace_times
+#endif // TRACETIMES_HPP

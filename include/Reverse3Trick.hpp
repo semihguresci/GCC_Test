@@ -7,16 +7,21 @@ rotate the array to the right k elements in-place.
 */
 
 #include <algorithm>
+#include <utility>
 #include <vector>
 
-namespace Reverse3Trick {
-void RotateRight(std::vector<int>& a, int k) {
-  int n = a.size();
-  if (k <= 0 || k > n) return;
+namespace reverse3_trick
+{
+inline void rotate_right(std::vector<int>& a, int k)
+{
+  if (k <= 0 || std::cmp_greater(k, a.size()))
+  {
+    return;
+  }
 
   std::reverse(a.begin(), a.end());
   std::reverse(a.begin(), a.begin() + k);
   std::reverse(a.begin() + k, a.end());
 }
-}  // namespace Reverse3Trick
-#endif  // REVERSE3TRICK_H
+} // namespace reverse3_trick
+#endif // REVERSE3TRICK_H

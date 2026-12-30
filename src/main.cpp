@@ -1,31 +1,36 @@
-#include <cstdlib>
-#include <format>
 #include <iostream>
-#include <vector>
 
-#include "MaxProduct.hpp"
+#if defined(__linux__) || defined(__APPLE__)
+#  include <sys/utsname.h>
+#endif
 
-int main() {
+int main()
+{
 #ifdef _WIN32
-  std::system("ver");
-#elif __linux__ || __APPLE__
-  std::system("uname -a");
+  std::cout << "Platform: Windows\n";
+#elif defined(__linux__) || defined(__APPLE__)
+  utsname info{};
+  if (uname(&info) == 0)
+  {
+    std::cout << info.sysname << ' ' << info.nodename << ' ' << info.release << ' ' << info.version << ' '
+              << info.machine << '\n';
+  }
 #else
-  std::cout << "Platform: Unknown" << std::endl;
+  std::cout << "Platform: Unknown\n";
 #endif
 
   std::cout << "C++ Compiler Version: ";
 
-#if defined(__clang__)
-  std::cout << __clang_version__ << " (Clang)" << std::endl;
+#ifdef __clang__
+  std::cout << __clang_version__ << " (Clang)" << '\n';
 #elif defined(__GNUC__) || defined(__GNUG__)
-  std::cout << __VERSION__ << " (GCC)" << std::endl;
+  std::cout << __VERSION__ << " (GCC)" << '\n';
 #elif defined(_MSC_VER)
-  std::cout << _MSC_VER << " (MSVC)" << std::endl;
+  std::cout << _MSC_VER << " (MSVC)" << '\n';
 #else
-  std::cout << "Unknown Compiler" << std::endl;
+  std::cout << "Unknown Compiler" << '\n';
 #endif
 
-  std::cout << "Hello, World with C++20!" << std::endl;
+  std::cout << "Hello, World with C++23!" << '\n';
   return 0;
 }

@@ -10,27 +10,36 @@ guaranteed that the first and last elements are lower than all others.
 #include <span>
 #include <stdexcept>
 
-class RotatedPeakElement {
- public:
-  static int FindPeakElement(std::span<const int> nums) {
-    int n = (int)nums.size();
-    if (n < 3) throw std::invalid_argument("Need at least 3 elements.");
+class RotatedPeakElement
+{
+public:
+  static int find_peak_element(std::span<const int> nums)
+  {
+    int n = static_cast<int>(nums.size());
+    if (n < 3)
+    {
+      throw std::invalid_argument("Need at least 3 elements.");
+    }
 
-    int l = 0, r = n - 1;
+    int l = 0;
+    int r = n - 1;
 
-    while (l < r) {
-      int mid = l + (r - l) / 2;
+    while (l < r)
+    {
+      int mid = l + ((r - l) / 2);
 
-      if (nums[mid] > nums[r]) {
+      if (nums[mid] > nums[r])
+      {
         l = mid + 1;
-      } else {
+      }
+      else
+      {
         r = mid;
       }
     }
-    int minIdx = l;
-    int peakIdx = (minIdx - 1 + n) % n;
-    return peakIdx;
+    int min_idx = l;
+    return min_idx == 0 ? n - 1 : min_idx - 1;
   }
 };
 
-#endif  // ! ROTATED_PEAK_ELEMENT_HPP
+#endif // ! ROTATED_PEAK_ELEMENT_HPP

@@ -5,65 +5,72 @@
 #include "GTestCommon.hpp"
 #include "ReverseString.hpp"
 
-TEST(ReverseString, EmptyString) {
-  std::string input = "";
-  std::string expected = "";
-  ReverseString(input);
+TEST(ReverseString, EmptyString)
+{
+  std::string input;
+  std::string expected;
+  reverse_string(input);
   EXPECT_EQ(input, expected);
 }
 
-TEST(ReverseString, SingleCharacter) {
-  std::string input = "a";
+TEST(ReverseString, SingleCharacter)
+{
+  std::string input    = "a";
   std::string expected = "a";
-  ReverseString(input);
+  reverse_string(input);
   EXPECT_EQ(input, expected);
 }
 
-TEST(ReverseString, EvenLengthString) {
-  std::string input = "hello";
+TEST(ReverseString, EvenLengthString)
+{
+  std::string input    = "hello";
   std::string expected = "olleh";
-  ReverseString(input);
+  reverse_string(input);
   EXPECT_EQ(input, expected);
 }
 
-TEST(ReverseString, OddLengthString) {
-  std::string input = "Hannah";
+TEST(ReverseString, OddLengthString)
+{
+  std::string input    = "Hannah";
   std::string expected = "hannaH";
-  ReverseString(input);
+  reverse_string(input);
   EXPECT_EQ(input, expected);
 }
 
-TEST(ReverseString, PalindromeString) {
-  std::string input = "madam";
+TEST(ReverseString, PalindromeString)
+{
+  std::string input    = "madam";
   std::string expected = "madam";
-  ReverseString(input);
+  reverse_string(input);
   EXPECT_EQ(input, expected);
 }
 
-TEST(ReverseString, SpecialCharacters) {
-  std::string input = "@#$%&";
+TEST(ReverseString, SpecialCharacters)
+{
+  std::string input    = "@#$%&";
   std::string expected = "&%$#@";
-  ReverseString(input);
+  reverse_string(input);
   EXPECT_EQ(input, expected);
 }
 
-
-
-TEST(ReverseString, WhitespaceString) {
-  std::string input = "   ";
+TEST(ReverseString, WhitespaceString)
+{
+  std::string input    = "   ";
   std::string expected = "   ";
-  ReverseString(input);
+  reverse_string(input);
   EXPECT_EQ(input, expected);
 }
 
-TEST(ReverseString, NumbersOnly) {
-  std::string input = "1234567890";
+TEST(ReverseString, NumbersOnly)
+{
+  std::string input    = "1234567890";
   std::string expected = "0987654321";
-  ReverseString(input);
+  reverse_string(input);
   EXPECT_EQ(input, expected);
 }
 
-int main(int argc, char** argv) {
+int main(int argc, char** argv)
+{
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }

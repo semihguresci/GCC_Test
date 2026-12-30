@@ -1,136 +1,146 @@
 #include "GTestCommon.hpp"
 #include "RangeMap.hpp"
 
-TEST(RangeMap, AddRangeTest) {
+TEST(RangeMap, AddRangeTest)
+{
   RangeMap rm;
-  rm.AddRange(10, 20);
+  rm.add_range(10, 20);
   std::vector<std::pair<int, int>> range;
   range = {{10, 20}};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 
-  rm.AddRange(15, 25);
+  rm.add_range(15, 25);
   range = {{10, 25}};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 
-  rm.AddRange(30, 40);
+  rm.add_range(30, 40);
   range = {{10, 25}, {30, 40}};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 
-  rm.AddRange(5, 12);
+  rm.add_range(5, 12);
   range = {{5, 25}, {30, 40}};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 
-  rm.AddRange(38, 45);
+  rm.add_range(38, 45);
   range = {{5, 25}, {30, 45}};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 
-  rm.AddRange(25, 32);
+  rm.add_range(25, 32);
   range = {{5, 45}};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 
-  rm.AddRange(46, 50);
+  rm.add_range(46, 50);
   range = {{5, 50}};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 }
 
-TEST(RangeMap, RemoveRangeTest1) {
+TEST(RangeMap, RemoveRangeTest1)
+{
   RangeMap rm;
-  rm.AddRange(10, 20);
-  rm.RemoveRange(12, 18);
+  rm.add_range(10, 20);
+  rm.remove_range(12, 18);
   std::vector<std::pair<int, int>> range = {{10, 12}, {18, 20}};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 }
 
-TEST(RangeMap, RemoveRangeTest2) {
+TEST(RangeMap, RemoveRangeTest2)
+{
   RangeMap rm;
   std::vector<std::pair<int, int>> range;
-  rm.AddRange(5, 25);
-  rm.RemoveRange(10, 20);
+  rm.add_range(5, 25);
+  rm.remove_range(10, 20);
   range = {{5, 10}, {20, 25}};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 }
 
-TEST(RangeMap, RemoveRangeTest3) {
+TEST(RangeMap, RemoveRangeTest3)
+{
   RangeMap rm;
   std::vector<std::pair<int, int>> range;
-  rm.AddRange(10, 20);
-  rm.AddRange(25, 35);
-  rm.RemoveRange(12, 30);
+  rm.add_range(10, 20);
+  rm.add_range(25, 35);
+  rm.remove_range(12, 30);
   range = {{10, 12}, {30, 35}};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 }
 
-TEST(RangeMap, RemoveRangeTest4) {
+TEST(RangeMap, RemoveRangeTest4)
+{
   RangeMap rm;
   std::vector<std::pair<int, int>> range;
-  rm.AddRange(10, 20);
-  rm.RemoveRange(5, 25);
+  rm.add_range(10, 20);
+  rm.remove_range(5, 25);
   range = {};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 }
 
-TEST(RangeMap, RemoveRangeTest5) {
+TEST(RangeMap, RemoveRangeTest5)
+{
   RangeMap rm;
   std::vector<std::pair<int, int>> range;
-  rm.AddRange(1, 5);
-  rm.AddRange(6, 10);
-  rm.AddRange(11, 15);
-  rm.RemoveRange(3, 8);
+  rm.add_range(1, 5);
+  rm.add_range(6, 10);
+  rm.add_range(11, 15);
+  rm.remove_range(3, 8);
   range = {{1, 3}, {8, 15}};
-  EXPECT_EQ(rm.GetRanges(), range);
+  EXPECT_EQ(rm.get_ranges(), range);
 }
 
-TEST(RangeMap, QueryRanges) {
+TEST(RangeMap, QueryRanges)
+{
   RangeMap rm;
-  rm.AddRange(10, 20);
+  rm.add_range(10, 20);
 
-  EXPECT_TRUE(rm.QueryRange(12, 18));
-  EXPECT_FALSE(rm.QueryRange(10, 20));
+  EXPECT_TRUE(rm.query_range(12, 18));
+  EXPECT_FALSE(rm.query_range(10, 20));
 
-  EXPECT_FALSE(rm.QueryRange(5, 15));
-  EXPECT_FALSE(rm.QueryRange(9, 20));
-  EXPECT_FALSE(rm.QueryRange(9, 19));
-  EXPECT_FALSE(rm.QueryRange(10, 21));
+  EXPECT_FALSE(rm.query_range(5, 15));
+  EXPECT_FALSE(rm.query_range(9, 20));
+  EXPECT_FALSE(rm.query_range(9, 19));
+  EXPECT_FALSE(rm.query_range(10, 21));
 
-  rm.AddRange(25, 35);
-  EXPECT_TRUE(rm.QueryRange(12, 18));
-  EXPECT_TRUE(rm.QueryRange(27, 30));
-  EXPECT_FALSE(rm.QueryRange(18, 27));
+  rm.add_range(25, 35);
+  EXPECT_TRUE(rm.query_range(12, 18));
+  EXPECT_TRUE(rm.query_range(27, 30));
+  EXPECT_FALSE(rm.query_range(18, 27));
 }
 
-TEST(RangeMap, TestEquity) {
+TEST(RangeMap, TestEquity)
+{
   RangeMap rm0;
-  rm0.AddRange(25, 35);
-  rm0.AddRange(10, 20);
+  rm0.add_range(25, 35);
+  rm0.add_range(10, 20);
 
   RangeMap rm1;
-  rm1.AddRange(25, 35);
-  rm1.AddRange(10, 20);
+  rm1.add_range(25, 35);
+  rm1.add_range(10, 20);
 
-  EXPECT_EQ(rm0.GetRanges(), rm1.GetRanges());
+  EXPECT_EQ(rm0.get_ranges(), rm1.get_ranges());
 
   RangeMap rm2;
-  rm2.AddRange(10, 20);
-  rm2.AddRange(25, 35);
+  rm2.add_range(10, 20);
+  rm2.add_range(25, 35);
 
-  EXPECT_EQ(rm1.GetRanges(), rm2.GetRanges());
+  EXPECT_EQ(rm1.get_ranges(), rm2.get_ranges());
 
   RangeMap rm3;
   std::vector<std::pair<int, int>> range;
-  EXPECT_EQ(rm3.GetRanges(), range);
+  EXPECT_EQ(rm3.get_ranges(), range);
 
-  EXPECT_NE(rm3.GetRanges(), rm2.GetRanges());
+  EXPECT_NE(rm3.get_ranges(), rm2.get_ranges());
 }
 
-TEST(RangeMap, InvalidRange) {
+TEST(RangeMap, InvalidRange)
+{
   RangeMap rm;
 
-  EXPECT_THROW(rm.AddRange(20, 10), std::invalid_argument);
-  EXPECT_THROW(rm.RemoveRange(20, 10), std::invalid_argument);
-  EXPECT_THROW(rm.QueryRange(20, 10), std::invalid_argument);
+  EXPECT_THROW(rm.add_range(20, 10), std::invalid_argument);
+  EXPECT_THROW(rm.remove_range(20, 10), std::invalid_argument);
+  EXPECT_THROW(rm.query_range(20, 10), std::invalid_argument);
 }
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv)
+{
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }

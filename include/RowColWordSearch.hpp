@@ -10,44 +10,61 @@
 
 #ifndef ROW_COL_WORD_SEARCH_HPP
 #define ROW_COL_WORD_SEARCH_HPP
+#include <algorithm>
+#include <cstddef>
 #include <string>
 #include <vector>
-class RowColWordSearch {
- public:
-  static bool Exists(const std::vector<std::vector<char>>& grid,
-                     const std::string& word) {
-    if (word.empty()) return true;
-    const int R = static_cast<int>(grid.size());
-    if (R == 0) return false;
-    const int C = static_cast<int>(grid[0].size());
-    if (C == 0) return false;
-
-    // Optional: validate rectangular grid
-    for (const auto& row : grid) {
-      if (static_cast<int>(row.size()) != C) return false;
+class RowColWordSearch
+{
+public:
+  static bool exists(const std::vector<std::vector<char>>& grid, const std::string& word)
+  {
+    if (word.empty())
+    {
+      return true;
     }
-
-    const int L = static_cast<int>(word.size());
-
-    // Check each row (left-to-right)
-    for (int r = 0; r < R; ++r) {
-      for (int start = 0; start + L <= C; ++start) {
-        int k = 0;
-        while (k < L && grid[r][start + k] == word[k]) ++k;
-        if (k == L) return true;
+    if (grid.empty() || grid.front().empty())
+    {
+      return false;
+    }
+    const auto columns = grid.front().size();
+    for (const auto& row : grid)
+    {
+      if (row.size() != columns)
+      {
+        return false;
       }
     }
 
-    // Check each column (top-to-down)
-    for (int c = 0; c < C; ++c) {
-      for (int start = 0; start + L <= R; ++start) {
-        int k = 0;
-        while (k < L && grid[start + k][c] == word[k]) ++k;
-        if (k == L) return true;
+    for (const auto& row : grid)
+    {
+      if (std::search(row.begin(), row.end(), word.begin(), word.end()) != row.end())
+      {
+        return true;
+      }
+    }
+
+    if (word.size() > grid.size())
+    {
+      return false;
+    }
+    for (std::size_t col = 0; col < columns; ++col)
+    {
+      for (std::size_t start = 0; start <= grid.size() - word.size(); ++start)
+      {
+        std::size_t k = 0;
+        while (k < word.size() && grid[start + k][col] == word[k])
+        {
+          ++k;
+        }
+        if (k == word.size())
+        {
+          return true;
+        }
       }
     }
     return false;
   }
 };
 
-#endif  // !ROW_COL_WORD_SEARCH_HPP
+#endif // !ROW_COL_WORD_SEARCH_HPP

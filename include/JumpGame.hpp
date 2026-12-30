@@ -17,22 +17,31 @@ Given the array [1, 2, 1, 0, 0], we can't reach the end, so return false.
 #include <cstddef>
 #include <span>
 
-class JumpGame {
- public:
-  static bool canJump(std::span<const int> nums) {
+class JumpGame
+{
+public:
+  static bool can_jump(std::span<const int> nums)
+  {
     const std::size_t n = nums.size();
-    if (n == 0) return false;
-    if (n == 1) return true;
-    std::size_t maxReach = 0;
-    for (size_t i = 0; i < n; ++i) {
-      if (i > maxReach) {
-        return false;  // Can't reach this index
-      }
-      maxReach = std::max(
-          maxReach, static_cast<std::size_t>(static_cast<int>(i) + nums[i]));
+    if (n == 0)
+    {
+      return false;
     }
-    return true;  // Can reach the end
+    if (n == 1)
+    {
+      return true;
+    }
+    std::size_t max_reach = 0;
+    for (size_t i = 0; i < n; ++i)
+    {
+      if (i > max_reach)
+      {
+        return false; // Can't reach this index
+      }
+      max_reach = std::max(max_reach, static_cast<std::size_t>(static_cast<int>(i) + nums[i]));
+    }
+    return true; // Can reach the end
   }
 };
 
-#endif  // JUMP_GAME_HPP
+#endif // JUMP_GAME_HPP

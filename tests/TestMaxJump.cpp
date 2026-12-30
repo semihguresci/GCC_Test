@@ -1,23 +1,26 @@
-#include "JumpGame.hpp"
 #include "GTestCommon.hpp"
+#include "JumpGame.hpp"
 
-
-TEST(JumpGameTest, HandlesEmptyInput) {
+TEST(JumpGameTest, HandlesEmptyInput)
+{
   std::vector<int> nums;
-  EXPECT_FALSE(JumpGame::canJump(nums));
+  EXPECT_FALSE(JumpGame::can_jump(nums));
 }
 
-TEST(JumpGameTest, SingleElement) {
+TEST(JumpGameTest, SingleElement)
+{
   std::vector<int> nums = {0};
-  EXPECT_TRUE(JumpGame::canJump(nums));
+  EXPECT_TRUE(JumpGame::can_jump(nums));
 }
 
-TEST(JumpGameTest, CanJumpToEnd) {
+TEST(JumpGameTest, CanJumpToEnd)
+{
   std::vector<int> nums = {1, 3, 1, 2, 0, 1};
-  EXPECT_TRUE(JumpGame::canJump(nums));
+  EXPECT_TRUE(JumpGame::can_jump(nums));
 }
 
-TEST(JumpGameTest, CannotJumpToEnd) {
+TEST(JumpGameTest, CannotJumpToEnd)
+{
   std::vector<int> nums = {1, 2, 1, 0, 0};
-  EXPECT_FALSE(JumpGame::canJump(nums));
+  EXPECT_FALSE(JumpGame::can_jump(nums));
 }

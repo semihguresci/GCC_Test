@@ -1,32 +1,38 @@
-#include "GTestCommon.hpp"
 #include "GreedyAlgorithm.hpp"
+#include "GTestCommon.hpp"
 
-TEST(GreedyAlgorithm, Empty) {
+TEST(GreedyAlgorithm, Empty)
+{
   std::vector<TimeInterval> nums = {};
-  EXPECT_EQ(MinMeetingRoom(nums), 0);
+  EXPECT_EQ(min_meeting_room(nums), 0);
 }
 
-TEST(GreedyAlgorithm, One) {
+TEST(GreedyAlgorithm, One)
+{
   std::vector<TimeInterval> nums = {{0, 30}};
-  EXPECT_EQ(MinMeetingRoom(nums), 1);
+  EXPECT_EQ(min_meeting_room(nums), 1);
 }
 
-TEST(GreedyAlgorithm, Two) {
+TEST(GreedyAlgorithm, Two)
+{
   std::vector<TimeInterval> nums = {{7, 10}, {2, 4}};
-  EXPECT_EQ(MinMeetingRoom(nums), 1);
+  EXPECT_EQ(min_meeting_room(nums), 1);
 }
 
-TEST(GreedyAlgorithm, Three) {
+TEST(GreedyAlgorithm, Three)
+{
   std::vector<TimeInterval> nums = {{0, 30}, {5, 10}, {15, 20}};
-  EXPECT_EQ(MinMeetingRoom(nums), 2);
+  EXPECT_EQ(min_meeting_room(nums), 2);
 }
 
-TEST(GreedyAlgorithm, Four) {
+TEST(GreedyAlgorithm, Four)
+{
   std::vector<TimeInterval> nums = {{0, 30}, {5, 10}, {15, 20}, {1, 5}};
-  EXPECT_EQ(MinMeetingRoom(nums), 2);
+  EXPECT_EQ(min_meeting_room(nums), 2);
 }
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv)
+{
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }

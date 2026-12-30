@@ -35,7 +35,7 @@ set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 function(create_test_executable test_name source_files)
     add_executable(${test_name} ${source_files})
     target_include_directories(${test_name} PRIVATE include)
-    target_link_libraries(${test_name} PRIVATE gtest gtest_main) 
+    target_link_libraries(${test_name} PRIVATE GTest::gtest_main)
     add_test(NAME ${test_name} COMMAND ${test_name})
     gtest_discover_tests(${test_name}
         DISCOVERY_TIMEOUT 30

@@ -1,54 +1,56 @@
-#ifndef UNIQUEPATHSWITHOBSTACLES_HPP
-#define UNIQUEPATHSWITHOBSTACLES_HPP
+#ifndef VALIDATE_BTS_IN_ORDER_HPP
+#define VALIDATE_BTS_IN_ORDER_HPP
 
-#include <functional>
 #include <limits>
 #include <memory>
-#include <optional>
+#include <string>
 #include <type_traits>
+#include <utility>
 
 template <typename T>
-struct TreeNode {
+struct TreeNode
+{
   T val;
   std::unique_ptr<TreeNode> left;
   std::unique_ptr<TreeNode> right;
 
-  TreeNode(T x) : val(x), left(nullptr), right(nullptr) {}
+  explicit TreeNode(T x)
+      : val(std::move_if_noexcept(x))
+      , left(nullptr)
+      , right(nullptr)
+  {}
 };
 
 template <typename T>
-auto CreateNode(T val) -> std::unique_ptr<TreeNode<T>> {
-  return std::make_unique<TreeNode<T>>(val);
+auto create_node(T val) -> std::unique_ptr<TreeNode<T>>
+{
+  return std::make_unique<TreeNode<T>>(std::move_if_noexcept(val));
 }
 
 template <typename T>
-auto CheckValidBST(const std::unique_ptr<TreeNode<T>>& root, T min, T max) -> bool {
-  std::function<bool(const std::unique_ptr<TreeNode<T>>&, T, T)>
-      in_order_traversal;
-  in_order_traversal = [&](const std::unique_ptr<TreeNode<T>>& node, T min,
-                           T max) -> bool {
-    if (!node) return true;
-
-    if (node->val <= min || node->val >= max) return false;
-
-    return in_order_traversal(node->left, min, node->val) &&
-           in_order_traversal(node->right, node->val, max);
-  };
-  return in_order_traversal(root, min, max);
+auto check_valid_bst(const std::unique_ptr<TreeNode<T>>& root, const T& min, const T& max) -> bool
+{
+  if (!root)
+  {
+    return true;
+  }
+  if (root->val <= min || root->val >= max)
+  {
+    return false;
+  }
+  return check_valid_bst(root->left, min, root->val) && check_valid_bst(root->right, root->val, max);
 }
 
 template <typename T>
-typename std::enable_if<std::is_arithmetic<T>::value, bool>::type 
-IsValidBST(const std::unique_ptr<TreeNode<T>>& root) {
-  return CheckValidBST<T>(root, std::numeric_limits<T>::min(),
-                       std::numeric_limits<T>::max());
+std::enable_if<std::is_arithmetic<T>::value, bool>::type is_valid_bst(const std::unique_ptr<TreeNode<T>>& root)
+{
+  return check_valid_bst<T>(root, std::numeric_limits<T>::min(), std::numeric_limits<T>::max());
 }
 
 template <typename T>
-typename std::enable_if<std::is_same<T, std::string>::value, bool>::type
-IsValidBST(
-    const std::unique_ptr<TreeNode<T>>& root) {
-  return CheckValidBST<T>(root, std::string(""), std::string(1, '\xff'));
+std::enable_if<std::is_same<T, std::string>::value, bool>::type is_valid_bst(const std::unique_ptr<TreeNode<T>>& root)
+{
+  return check_valid_bst<T>(root, std::string(""), std::string(1, '\xff'));
 }
 
-#endif  // UNIQUEPATHSWITHOBSTACLES_HPP
+#endif // VALIDATE_BTS_IN_ORDER_HPP

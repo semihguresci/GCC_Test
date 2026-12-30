@@ -9,43 +9,61 @@ Suppose an arithmetic expression is given as a binary tree.Each leaf is
     write a function to evaluate it.
 */
 
-#include <iostream>
 #include <memory>
-#include <string>
 #include <stdexcept>
+#include <string>
+#include <utility>
 
-namespace PostOrderDFS {
-struct Node {
+namespace post_order_dfs
+{
+struct Node
+{
   std::string val;
   std::unique_ptr<Node> left;
   std::unique_ptr<Node> right;
 
-  explicit Node(const std::string& v) : val(v), left(nullptr), right(nullptr) {}
+  explicit Node(const std::string& v)
+      : val(v)
+      , left(nullptr)
+      , right(nullptr)
+  {}
   Node(const std::string& v, std::unique_ptr<Node> l, std::unique_ptr<Node> r)
-      : val(v), left(std::move(l)), right(std::move(r)) {}
+      : val(v)
+      , left(std::move(l))
+      , right(std::move(r))
+  {}
 };
 
-long long Evaluate(const std::unique_ptr<Node>& root) {
-  if (!root->left && !root->right) {
-    return std::stol(root->val);
+inline long long evaluate(const std::unique_ptr<Node>& root)
+{
+  if (!root->left && !root->right)
+  {
+    return std::stoll(root->val);
   }
-  long left_val = Evaluate(root->left);
-  long right_val = Evaluate(root->right);
-  if (root->val == "+") {
+  const auto left_val  = evaluate(root->left);
+  const auto right_val = evaluate(root->right);
+  if (root->val == "+")
+  {
     return left_val + right_val;
-  } else if (root->val == "-") {
+  }
+  if (root->val == "-")
+  {
     return left_val - right_val;
-  } else if (root->val == "*") {
+  }
+  if (root->val == "*")
+  {
     return left_val * right_val;
-  } else if (root->val == "/") {
-    if (right_val == 0) {
+  }
+  if (root->val == "/")
+  {
+    if (right_val == 0)
+    {
       throw std::invalid_argument("Division by zero");
     }
     return left_val / right_val;
-  } else {
-    throw std::invalid_argument("Invalid operator: " + root->val);
   }
+  throw std::invalid_argument("Invalid operator: " + root->val);
 }
-}  // namespace PostOrderDFS
+} // namespace post_order_dfs
 
 #endif // POST_ORDER_DFS_HPP

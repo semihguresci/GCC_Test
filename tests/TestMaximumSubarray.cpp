@@ -1,139 +1,166 @@
 #include "GTestCommon.hpp"
 #include "MaximumSubarray.hpp"
 
-using namespace MaximumSubarray;
+using namespace maximum_subarray;
 
-TEST(MaxSubArrayTest, HandlesEmptyInputKadane) {
+TEST(MaxSubArrayTest, HandlesEmptyInputKadane)
+{
   std::vector<int> nums;
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), std::numeric_limits<int>::min());
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), std::numeric_limits<int>::min());
 }
 
-TEST(MaxSubArrayTest, SingleElementKadane) {
+TEST(MaxSubArrayTest, SingleElementKadane)
+{
   std::vector<int> nums = {5};
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), 5);
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), 5);
 }
 
-TEST(MaxSubArrayTest, AllPositiveNumbersKadane) {
+TEST(MaxSubArrayTest, AllPositiveNumbersKadane)
+{
   std::vector<int> nums = {1, 2, 3, 4};
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), 10);
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), 10);
 }
 
-TEST(MaxSubArrayTest, AllNegativeNumbersKadane) {
+TEST(MaxSubArrayTest, AllNegativeNumbersKadane)
+{
   std::vector<int> nums = {-1, -2, -3, -4};
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), -1);
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), -1);
 }
 
-TEST(MaxSubArrayTest, MixedPositiveNegativeKadane) {
+TEST(MaxSubArrayTest, MixedPositiveNegativeKadane)
+{
   std::vector<int> nums = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), 6);
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), 6);
 }
 
-TEST(MaxSubArrayTest, WithZeroKadane) {
+TEST(MaxSubArrayTest, WithZeroKadane)
+{
   std::vector<int> nums = {-1, 0, -2};
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), 0);
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), 0);
 }
 
-TEST(MaxSubArrayTest, LargeArrayKadane) {
+TEST(MaxSubArrayTest, LargeArrayKadane)
+{
   std::vector<int> nums(1000, 1);
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), 1000);
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), 1000);
 }
 
-TEST(MaxSubArrayTest, SingleNegativeElementKadane) {
+TEST(MaxSubArrayTest, SingleNegativeElementKadane)
+{
   std::vector<int> nums = {-10};
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), -10);
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), -10);
 }
 
-TEST(MaxSubArrayTest, MaxAtBeginningKadane) {
+TEST(MaxSubArrayTest, MaxAtBeginningKadane)
+{
   std::vector<int> nums = {10, -2, -3, 5};
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), 10);
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), 10);
 }
 
-TEST(MaxSubArrayTest, MaxAtEndKadane) {
+TEST(MaxSubArrayTest, MaxAtEndKadane)
+{
   std::vector<int> nums = {1, -2, -3, 10};
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), 10);
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), 10);
 }
 
-TEST(MaxSubArrayTest, AllZerosKadane) {
+TEST(MaxSubArrayTest, AllZerosKadane)
+{
   std::vector<int> nums = {0, 0, 0, 0};
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), 0);
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), 0);
 }
 
-TEST(MaxSubArrayTest, LargeNegativeNumbersKadane) {
+TEST(MaxSubArrayTest, LargeNegativeNumbersKadane)
+{
   std::vector<int> nums = {-1000000, -2000000, -3000000};
-  EXPECT_EQ(MaxSubArraySumKadane<int>(nums), -1000000);
+  EXPECT_EQ(max_subarray_sum_kadane<int>(nums), -1000000);
 }
 
-TEST(MaxSubArrayTest, LargePositiveNumbersKadane) {
+TEST(MaxSubArrayTest, LargePositiveNumbersKadane)
+{
   std::vector<int> nums = {1000000, 2000000, 3000000};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), 6000000);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), 6000000);
 }
 
-TEST(MaxSubArrayTest, HandlesEmptyInputModern) {
+TEST(MaxSubArrayTest, HandlesEmptyInputModern)
+{
   std::vector<int> nums;
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), std::numeric_limits<int>::min());
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), std::numeric_limits<int>::min());
 }
 
-TEST(MaxSubArrayTest, SingleElementModern) {
+TEST(MaxSubArrayTest, SingleElementModern)
+{
   std::vector<int> nums = {5};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), 5);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), 5);
 }
 
-TEST(MaxSubArrayTest, AllPositiveNumbersModern) {
+TEST(MaxSubArrayTest, AllPositiveNumbersModern)
+{
   std::vector<int> nums = {1, 2, 3, 4};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), 10);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), 10);
 }
 
-TEST(MaxSubArrayTest, AllNegativeNumbersModern) {
+TEST(MaxSubArrayTest, AllNegativeNumbersModern)
+{
   std::vector<int> nums = {-1, -2, -3, -4};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), -1);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), -1);
 }
 
-TEST(MaxSubArrayTest, MixedPositiveNegativeModern) {
+TEST(MaxSubArrayTest, MixedPositiveNegativeModern)
+{
   std::vector<int> nums = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), 6);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), 6);
 }
 
-TEST(MaxSubArrayTest, WithZeroModern) {
+TEST(MaxSubArrayTest, WithZeroModern)
+{
   std::vector<int> nums = {-1, 0, -2};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), 0);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), 0);
 }
 
-TEST(MaxSubArrayTest, LargeArrayModern) {
+TEST(MaxSubArrayTest, LargeArrayModern)
+{
   std::vector<int> nums(1000, 1);
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), 1000);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), 1000);
 }
 
-TEST(MaxSubArrayTest, SingleNegativeElementModern) {
+TEST(MaxSubArrayTest, SingleNegativeElementModern)
+{
   std::vector<int> nums = {-10};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), -10);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), -10);
 }
 
-TEST(MaxSubArrayTest, MaxAtBeginningModern) {
+TEST(MaxSubArrayTest, MaxAtBeginningModern)
+{
   std::vector<int> nums = {10, -2, -3, 5};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), 10);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), 10);
 }
 
-TEST(MaxSubArrayTest, MaxAtEndModern) {
+TEST(MaxSubArrayTest, MaxAtEndModern)
+{
   std::vector<int> nums = {1, -2, -3, 10};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), 10);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), 10);
 }
 
-TEST(MaxSubArrayTest, AllZerosModern) {
+TEST(MaxSubArrayTest, AllZerosModern)
+{
   std::vector<int> nums = {0, 0, 0, 0};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), 0);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), 0);
 }
 
-TEST(MaxSubArrayTest, LargeNegativeNumbersModern) {
+TEST(MaxSubArrayTest, LargeNegativeNumbersModern)
+{
   std::vector<int> nums = {-1000000, -2000000, -3000000};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), -1000000);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), -1000000);
 }
 
-TEST(MaxSubArrayTest, LargePositiveNumbersModern) {
+TEST(MaxSubArrayTest, LargePositiveNumbersModern)
+{
   std::vector<int> nums = {1000000, 2000000, 3000000};
-  EXPECT_EQ(MaxSubArraySumModern<int>(nums), 6000000);
+  EXPECT_EQ(max_subarray_sum_modern<int>(nums), 6000000);
 }
 
-int main(int argc, char** argv) {
+int main(int argc, char** argv)
+{
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }

@@ -7,22 +7,30 @@
 #include <utility>
 #include <vector>
 
-struct DijkstraNode {
+struct DijkstraNode
+{
   int distance{0};
   int node{0};
 };
 
-struct DijkstraNodeComparer {
-  bool operator()(const DijkstraNode& a, const DijkstraNode& b) const {
+struct DijkstraNodeComparer
+{
+  bool operator()(const DijkstraNode& a, const DijkstraNode& b) const
+  {
     return a.distance > b.distance;
   }
 };
 
-auto HasNegativeValues(const std::vector<std::vector<DijkstraNode>>& graph)
-    -> bool {
-  for (const auto& edges : graph) {
-    for (const auto& edge : edges) {
-      if (edge.node < 0) return true;
+inline auto has_negative_values(const std::vector<std::vector<DijkstraNode>>& graph) -> bool
+{
+  for (const auto& edges : graph)
+  {
+    for (const auto& edge : edges)
+    {
+      if (edge.node < 0)
+      {
+        return true;
+      }
     }
   }
   return false;
@@ -34,36 +42,42 @@ auto HasNegativeValues(const std::vector<std::vector<DijkstraNode>>& graph)
 /// <param name="graph">Node Graph</param>
 /// <param name="start">Start Node</param>
 /// <returns>Vector of distances</returns>
-auto Dijkstra(const std::vector<std::vector<DijkstraNode>>& graph,
-              int start) -> std::optional<std::vector<int>> {
-  int n = graph.size();
-
-  if (start < 0 || start >= n) {
+inline auto dijkstra(const std::vector<std::vector<DijkstraNode>>& graph, int start) -> std::optional<std::vector<int>>
+{
+  if (start < 0 || std::cmp_greater_equal(start, graph.size()))
+  {
     return std::nullopt;
   }
 
-  if (HasNegativeValues(graph)) return std::nullopt;
+  if (has_negative_values(graph))
+  {
+    return std::nullopt;
+  }
 
-  std::vector<int> dist(n, std::numeric_limits<int>::max());
+  std::vector<int> dist(graph.size(), std::numeric_limits<int>::max());
 
   dist[start] = 0;
 
-  std::priority_queue<DijkstraNode, std::vector<DijkstraNode>,
-                      DijkstraNodeComparer>
-      pq;
+  std::priority_queue<DijkstraNode, std::vector<DijkstraNode>, DijkstraNodeComparer> pq;
   pq.push({0, start});
 
-  while (!pq.empty()) {
+  while (!pq.empty())
+  {
     int current_dist = pq.top().distance;
-    int node = pq.top().node;
+    int node         = pq.top().node;
     pq.pop();
 
-    if (current_dist > dist[node]) continue;
+    if (current_dist > dist[node])
+    {
+      continue;
+    }
 
-    for (const auto& edge : graph[node]) {
+    for (const auto& edge : graph[node])
+    {
       int d = edge.distance;
       int n = edge.node;
-      if (dist[node] + n < dist[d]) {
+      if (dist[node] + n < dist[d])
+      {
         dist[d] = dist[node] + n;
         pq.push({dist[d], d});
       }
@@ -72,4 +86,4 @@ auto Dijkstra(const std::vector<std::vector<DijkstraNode>>& graph,
   return dist;
 }
 
-#endif  // DIJKSTRASHORTESTPATH_HPP
+#endif // DIJKSTRASHORTESTPATH_HPP
